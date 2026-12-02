@@ -202,6 +202,14 @@ table{width:100%;border-collapse:collapse;font-size:.86rem}td,th{padding:8px 4px
 .tab{display:grid;justify-items:center;gap:2px;background:none;border:0;color:#6b747c;font-size:.68rem;font-weight:700;cursor:pointer;padding:4px 12px}
 .tab.on{color:var(--sage)}
 .toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 96px);left:50%;transform:translateX(-50%);background:var(--sage);color:#0E1113;font-weight:700;padding:10px 18px;border-radius:14px;z-index:30;font-family:var(--display)}
+.ready,.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:16px;padding:10px 12px;font-size:.9rem;font-weight:700}
+.ready{background:var(--sage-soft);border:1px solid #26392f}.alert{background:var(--coral-soft);border:1px solid #4a2b24}.alert.info{background:var(--lav-soft);border-color:#36334f}
+.pri.sm,.sec.sm{padding:8px 14px;font-size:.85rem;border-radius:12px;flex:0 0 auto}
+.wsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wsum div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;justify-items:center;gap:0}
+.wsum b{font-family:var(--display);font-size:1.3rem}.wsum small{font-size:.8rem;color:var(--muted)}.wsum span{font-size:.72rem;color:var(--muted)}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}.chip2{flex:1;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px;font-weight:700;cursor:pointer}.chip2.on{background:var(--coral-soft);border-color:var(--coral)}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.feel button{display:grid;justify-items:center;gap:4px;font-size:1.8rem;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 6px;cursor:pointer}.feel span{font-size:.85rem;font-weight:700}
 /* 2D figures */
 .lim{stroke:var(--limb);stroke-linecap:round;fill:none}.far{stroke:var(--far);stroke-linecap:round;fill:none}.hl{stroke:var(--coral)}
 .headc{fill:var(--limb)}.pr{stroke:var(--prop);fill:none;stroke-linecap:round}.pf{fill:var(--propfill);stroke:var(--prop);stroke-width:1.5}
@@ -583,6 +591,14 @@ E('tuckFlag',[STANDF,VF],['امسك العمود: إيد فوق وإيد تحت'
 E('straddleFlag',[STANDF,VF],['امسك العمود: إيد فوق وإيد تحت','اطلع برجلك لفوق'],['نزّل لحد الأفقي ورجلك مفتوحة وثبّت'],1);
 E('fullFlag',[STANDF,VF],['امسك العمود: إيد فوق وإيد تحت','اطلع برجلك لفوق'],['نزّل لحد الأفقي وجسمك مفرود وثبّت'],1);
 E('archer',[],[],['اتعلق والإيدين واسعين','اسحب ناحية إيد واحدة']);
+/* new moves for the static plan */
+const PPT={t:24.6,ua:255,fa:255,th:204.6,sh:204.6,anchor:'hand',at:[130,133]};
+FIG.pppu={frames:[PPT,{t:14,ua:-162,fa:-70,th:194,sh:194,anchor:'hand',at:[130,133]}],props:FL,hl:['ua','fa'],thumb:1};
+FIG.arch={frames:[{t:2,ua:5,fa:5,th:182,sh:182,anchor:'hip',at:[105,129]},{t:10,ua:14,fa:14,th:189,sh:189,anchor:'hip',at:[105,129]}],props:FL,thumb:1};
+FIG.abwheel={frames:[{t:62,ua:-75,fa:-75,th:-90,sh:180,anchor:'knee',at:[95,133]},{t:12,ua:4,fa:2,th:-55,sh:180,anchor:'knee',at:[95,133]}],props:FL,hold:'dumbbell',thumb:1};
+E('pppu',[STAND(108),CROUCH(130)],CF,['وضع الضغط ومايل لقدام','انزل وإنت محافظ على الميل']);
+E('arch',[STAND(105),{t:2,ua:5,fa:5,th:182,sh:182,anchor:'hip',at:[105,129]}],['اقف','نام على بطنك'],['دراعك قدام ورجلك مفرودة','ارفع إيدك ورجلك وصدرك عن الأرض وثبّت'],1);
+E('abwheel',[STAND(80)],['اقف'],['اركع وامسك العجلة','زقها لقدام ببطء وارجع']);
 for(const k in ENT){const s=FIG[k];if(!s)continue;const e=ENT[k];s.frames3=e.pre.concat(s.frames);s.caps3=e.caps.concat(e.fc);
   while(s.caps3.length<s.frames3.length)s.caps3.push('');s.hold3=!!e.hold;}
 
@@ -617,7 +633,7 @@ const MU={
  frog:{fdelt:'x',triceps:'m',abs:'m',flex:'m'},
  oap:{chest:'x',triceps:'m',fdelt:'m',abs:'m'}
 };
-const MUS3={hang:MU.pullHang,scap:MU.scap,hollow:MU.hollow,invHang:MU.inv,tuckFLneg:MU.fl,tuckFL:MU.fl,advTuckFL:MU.fl,oneLegFL:MU.fl,straddleFL:MU.fl,fullFL:Object.assign({glute:'l'},MU.fl),
+const MUS3={pppu:{fdelt:'x',chest:'m',triceps:'m',biceps:'l'},arch:{glute:'m',ham:'m',rhomb:'m',traps:'l'},abwheel:{abs:'x',lats:'m',fdelt:'l'},hang:MU.pullHang,scap:MU.scap,hollow:MU.hollow,invHang:MU.inv,tuckFLneg:MU.fl,tuckFL:MU.fl,advTuckFL:MU.fl,oneLegFL:MU.fl,straddleFL:MU.fl,fullFL:Object.assign({glute:'l'},MU.fl),
  germanHang:MU.german,germanMob:MU.german,skinCat:MU.german,tuckBL:MU.bl,advTuckBL:MU.bl,oneLegBL:MU.bl,straddleBL:MU.bl,fullBL:MU.bl,
  sidePlank:MU.side,vFlag:MU.flag,tuckFlag:MU.flag,straddleFlag:MU.flag,fullFlag:MU.flag,mu:MU.mu,muW:MU.mu,
  plank:MU.plank,pike:MU.hs,elevPike:MU.hs,wallWalk:MU.hs,cwHS:MU.hs,toePull:MU.hs,kickUp:MU.hs,freeHS:MU.hs,
@@ -1012,6 +1028,12 @@ C('Incline One-arm Push-up',['رجلك مفتوحة واسع.','كوعك قري�
 C('Low Incline One-arm Push-up',['نفس الفورمة.','انزل لحد ما صدرك يقرب.','شد بطنك ووسطك.'],['وسطك يلف.','الكوع يفتح للجنب.'],'خطوة أقرب للأرض، فالوزن على إيدك بيزيد.');
 C('One-arm Push-up Negatives',['النزول 5 ثواني كاملين.','جسمك مستقيم.','اطلع بالإيدين.'],['تقع بسرعة.','وسطك يلف.'],'العضلة أقوى في النزول، فده بيبني القوة قبل ما تقدر تطلع بإيد واحدة.');
 C('One-arm Push-up',['إيدك تحت كتفك.','رجلك مفتوحة.','وسطك مايلفّش.'],['جسمك يلف عشان يساعد.','نص حركة.'],'الهدف النهائي للسلّم.');
+C('Front Lever Raises',['دراعك مفرود طول الحركة.','انزل في 3 ثواني على الأقل.','نفس شكل الدرجة اللي إنت فيها.'],['تثني الكوع.','ترمي جسمك لتحت.'],'الثبات بيقوّيك في زاوية واحدة، والحركة بتقوّيك في كل الزوايا، فالثبات نفسه يسهل.');
+C('Pseudo Planche Push-ups',['ميل لقدام لحد ما كتفك يعدّي إيدك.','كوعك جنب جسمك.','حافظ على الميل وإنت نازل وطالع.'],['ترجع بكتفك لورا وإنت طالع.','وسطك يقع.'],'قوة البلانش بالحركة، بتكمّل ثبات البلانش.');
+C('Arch Hold',['ارفع صدرك ورجلك مع بعض.','رقبتك على استقامة ضهرك.','اضغط مؤخرتك.'],['ترفع راسك بس.','تثني ركبك.'],'بيقوّي أسفل الضهر والمؤخرة، ودول محتاجهم في الباك ليفر.');
+C('Ab Wheel',['بطنك مشدودة وضهرك مدوّر شوية.','زق لحد المسافة اللي تقدر ترجع منها.','ارجع بالبطن مش بالإيد.'],['ضهرك يتقوّس لتحت.','تروح بعيد زيادة من أول مرة.'],'بيعلّمك تمنع ضهرك يتقوّس، وده نفس اللي محتاجه في الفرونت ليفر والبلانش.');
+C('Muscle-up',['عدد قليل ونضيف.','اسحب عالي والانتقال سريع.','من غير ما توصل للتعب.'],['تكمّل والعدة بايظة.'],'صيانة: عشان متخسرش المسل أب وطاقتك تروح للمهارات الأساسية.');
+C('Tendon Warm-up',['حمل خفيف.','حركة بطيئة ومتحكم فيها.','متتعبش نفسك.'],['تتجاهله.','تستخدم وزن تقيل.'],'الأوتار هي اللي بتتصاب في الـ static، والتمارين دي بتجهّزها.');
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' tutorial');
 const gi=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' calisthenics');
 
@@ -1042,19 +1064,22 @@ const DAYS={
 
 (function(){
   const pick=(d,id)=>DAYS[d].items.find(x=>x.id===id);
-  const W=DAYS.wed;
-  DAYS.mon={name:'الاتنين',title:'مهارات وتوازن',sub:'Handstand + Planche + L-sit + Human Flag',fig:'frog',items:[
-    X(pick('wed','warm'),{sets:'10 لـ 12 دقيقة'}),
-    {id:'hs',kind:'ladder',lad:'hs'},
-    {id:'pl',kind:'ladder',lad:'pl'},
-    {id:'ls',kind:'ladder',lad:'ls'},
-    {id:'hf',kind:'ladder',lad:'hf',light:2,weak:3},
-    pick('wed','mut'),
-    pick('sat','hlr'),
-    pick('wed','mob')]};
-  DAYS.sat.items=DAYS.sat.items.filter(x=>x.id!=='hlr');
-  W.sub='Handstand + HSPU + One-arm Push-up + Dips';
-  W.items=[pick('wed','warm'),{id:'hs',kind:'ladder',lad:'hs'},{id:'hspu',kind:'ladder',lad:'hspu'},{id:'oap',kind:'ladder',lad:'oap'},{id:'ls',kind:'ladder',lad:'ls'},pick('wed','dips'),pick('wed','comp'),pick('wed','mob')];
+  const warm={id:'warm',kind:'warm',en:'Tendon Warm-up',ar:'تسخين وتقوية أوتار',fig:'wristC',sets:'10 دقايق',rest:'—',how:['Wrist Push-ups: ضغط على ضهر إيدك وعلى صوابعك. 2 × 10.','Band External Rotation: لف كتفك لبرة بالأستك. 2 × 15.','Scapula Pull-ups: 2 × 10.','Scapula Push-ups: وضع الضغط وزق الأرض بكتفك بس. 2 × 10.','Reverse Wrist Curls: بأستك أو وزن خفيف. 2 × 15.']};
+  const mob={id:'mob',kind:'warm',en:'Mobility',ar:'مرونة',fig:'fold',sets:'10 دقايق',rest:'—',how:['إطالة الكتف فوق الراس: إيدك على حيطة أو عقلة وصدرك لتحت. 2 × 45 ث.','إطالة الرسغ لورا: إيدك على الأرض وصوابعك ناحيتك. 2 × 30 ث.','Pike Stretch: اقعد ورجلك مفرودة وميل لقدام. 2 × 45 ث.','Pancake Stretch: رجلك مفتوحة وميل لقدام. 2 × 45 ث.']};
+  const L=(lad,mode,extra)=>Object.assign({id:lad,kind:'ladder',lad,mode},extra||{});
+  const flr={id:'flr',en:'Front Lever Raises',ar:'رفع الفرونت ليفر',fig:'tuckFLneg',n:3,tg:'5',u:'عدة',rest:'2 لـ 3 دقايق',how:['اتعلق ودراعك مفرود، واطلع مقلوب.','نزّل جسمك ببطء لحد وضع الفرونت ليفر، وارجع لفوق.','اعملها بنفس شكل درجتك في السلّم.']};
+  const pppu={id:'pppu',en:'Pseudo Planche Push-ups',ar:'ضغط البلانش',fig:'pppu',n:3,tg:'10',u:'عدة',rest:'2 دقيقة',how:['وضع الضغط وإيدك جنب وسطك، وصوابعك لبرة أو لورا.','ميل لقدام لحد ما كتفك يعدّي إيدك.','انزل واطلع وإنت محافظ على الميل.']};
+  const mum={id:'mum',en:'Muscle-up',ar:'مسل أب (صيانة)',fig:'mu',n:3,tg:'3',u:'عدة',rest:'2 لـ 3 دقايق',how:['امسك العقلة واسحب بانفجار لحد وسطك.','لف رسغك وازق لفوق.','عدد قليل ونضيف.']};
+  const hollow={id:'hollow',en:'Hollow Body Hold',ar:'ثبات الجسم المقوّس',fig:'hollow',n:3,tg:'30',u:'ث',rest:'60 ثانية',how:['نام على ضهرك ودراعك فوق راسك.','ارفع كتفك ورجلك شبر عن الأرض.','أسفل ضهرك لازق في الأرض.']};
+  const arch={id:'arch',en:'Arch Hold',ar:'ثبات القوس على البطن',fig:'arch',n:3,tg:'20',u:'ث',rest:'60 ثانية',how:['نام على بطنك ودراعك قدامك.','ارفع إيدك وصدرك ورجلك عن الأرض.','ثبّت واضغط مؤخرتك.']};
+  const side={id:'side',en:'Side Plank',ar:'بلانك جانبي',fig:'sidePlank',n:2,tg:'30',u:'ث كل جنب',rest:'60 ثانية',how:['نام على جنبك وساند على كوعك.','ارفع وسطك لحد ما جسمك يبقى خط مستقيم.','بدّل الجنب.']};
+  const abw={id:'abw',en:'Ab Wheel',ar:'عجلة البطن',fig:'abwheel',n:3,tg:'8',u:'عدة',rest:'90 ثانية',how:['اركع وامسك العجلة تحت كتفك.','زقها لقدام ببطء لحد ما تقدر ترجع.','ارجع ببطنك.'],tip:'لو مفيش عجلة، استخدم بار عليه طارات مدوّرة.'};
+  const hlr=X(pick('sat','hlr'),{n:3,tg:'10'});
+  const wpull=X(pick('sat','wpull'),{n:3});
+  const dips=pick('wed','dips'),comp=pick('wed','comp');
+  DAYS.sat=Object.assign(DAYS.sat,{title:'سحب تقيل',sub:'Front Lever + Back Lever',fig:'fullFL',items:[warm,L('fl','h'),flr,L('bl','h'),L('hs','att',{min:10}),L('pl','l'),mum,wpull,hollow,arch,mob]});
+  DAYS.mon={name:'الاتنين',title:'توازن تقيل',sub:'Handstand + L-sit',fig:'freeHS',items:[warm,L('hs','h'),L('ls','h'),L('fl','l'),L('pl','l'),L('bl','l'),L('hf','m'),hlr,side,mob]};
+  DAYS.wed=Object.assign(DAYS.wed,{title:'دفع تقيل',sub:'Planche + HSPU + L-sit',fig:'leanFull',items:[warm,L('pl','h'),pppu,L('hspu','h'),L('ls','h'),L('hs','att',{min:5,wall:1}),L('fl','l'),dips,abw,comp,mob]});
 })();
 const WEEK=[['sat','cal'],['sun','gym','Anterior','صدر، تراي، أمامية'],['mon','cal'],['tue','gym','Posterior','ضهر، باي، خلفية، سمانة'],['wed0','rest'],['wed','cal'],['fri','rest']];
 const WNAME={sat:'السبت',sun:'الحد',mon:'الاتنين',tue:'التلات',wed0:'الأربع',wed:'الخميس',fri:'الجمعة'};
@@ -1142,7 +1167,7 @@ function sessHref(){return ST.session?(GYM[ST.session.day]?'#gym-'+ST.session.da
    STATE (localStorage + per-person db when available)
    ========================================================= */
 const KEY='cx-skills-v1';
-const blank=()=>({lad:{fl:0,bl:0,hf:0,mu:0,hs:0,ls:0,hspu:0,pl:0,oap:0},gym:{order:{},alt:{}},session:null,logs:[],start:null,updated:0});
+const blank=()=>({lad:{fl:0,bl:0,hf:0,mu:0,hs:0,ls:0,hspu:0,pl:0,oap:0},gym:{order:{},alt:{}},session:null,logs:[],start:null,updated:0,blockAck:0,painAck:0});
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lad){const o=Object.assign(blank(),s);o.lad=Object.assign(blank().lad,s.lad);o.gym=Object.assign({order:{},alt:{}},s.gym||{});return o;}}catch(e){}return blank();}
 let ST=loadLocal();
 let dbRef=null,dbOff=false,writing=false,pending=false,wTimer=null;
@@ -1169,9 +1194,20 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ICON_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 const CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
 function stepOf(lad){const L=LAD[lad];const i=Math.min(ST.lad[lad],L.steps.length-1);return {i,s:L.steps[i],mastered:ST.lad[lad]>=L.steps.length};}
+const MODE={h:'🔥 تقيل',l:'🍃 خفيف',m:'🔧 صيانة',att:'⏱️ محاولات'};
+function bestOf(key){let b=0;ST.logs.forEach(l=>{const e=l.e[key];if(e)e.v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n)&&n>b)b=n;});});return b;}
+function isHold(u){return /ث/.test(u)&&!/عدة/.test(u);}
 function itemInfo(it){
-  if(it.kind==='ladder'){const L=LAD[it.lad],{i,s,mastered}=stepOf(it.lad);const n=it.light||s.sets;
-    return {en:L.name,ar:L.ar,fig:s.fig,n,tg:s.tg,u:s.u,rest:L.rest,step:s,stepI:i,mastered,key:it.lad+':'+i,label:s.en,ladder:true,side2:(it.lad==='hf'&&i>0)?(it.weak||2):0,weak:it.weak};}
+  if(it.kind==='ladder'){const L=LAD[it.lad],{i,s,mastered}=stepOf(it.lad);const key=it.lad+':'+i;
+    let mode=it.mode||'h';if(/محاولات/.test(s.u))mode='att';
+    const tgN=parseFloat(s.tg)||0,hold=isHold(s.u),best=bestOf(key),base=best||tgN,mn=hold?3:2;
+    let n=it.light||s.sets,tg=s.tg,tired=false;
+    if(mode==='h'&&ST.session&&ST.session.tired&&ST.session.day){n=Math.max(2,s.sets-1);tg=String(Math.max(mn,Math.round(tgN*.75)));tired=true;}
+    if(mode==='l'){n=3;tg=String(Math.max(mn,Math.round(base*.5)));}
+    if(mode==='m'){n=2;tg=String(Math.max(mn,Math.round(base*.75)));}
+    if(mode==='att'){n=0;}
+    const side2=(it.lad==='hf'&&i>0)?(mode==='m'?2:(it.weak||2)):0;
+    return {en:L.name,ar:L.ar,fig:s.fig,n,tg,u:s.u,rest:L.rest,step:s,stepI:i,mastered,key,label:s.en,ladder:true,side2,weak:it.weak,mode,best,tgN,hold,tired,min:it.min||(mode==='att'?10:0),wall:it.wall};}
   if(it.kind==='warm')return {en:it.en,ar:it.ar,fig:it.fig,warm:true,rest:'—'};
   return {en:it.en,ar:it.ar,fig:it.fig,n:it.n,tg:it.tg,u:it.u,rest:it.rest,w:it.w,key:it.id,label:it.en};
 }
@@ -1218,7 +1254,7 @@ function vHome(){
   let today;
   if(ST.session){today=`<section class="today live"><span class="tag">تمرينة شغالة</span><h2>${dTitle(ST.session.day)}</h2><p class="mut">${dayName(ST.session.day)} · تمرين ${(ST.session.idx||0)+1} من ${dItems(ST.session.day).length}</p><button class="pri" onclick="go('session')">${ico('play',16)} كمّل التمرينة</button></section>`;}
   else if(dType(tk)==='rest'){today=`<section class="today rest"><span class="tag">النهارده</span><h2>يوم راحة</h2><p class="mut">العضلة بتكبر وإنت مرتاح. مشي خفيف وإطالات لو حابب.</p></section>`;}
-  else{const chips=DAYS[tk]?DAYS[tk].items.filter(i=>i.kind==='ladder'&&!i.light).map(i=>`<span class="en">${LAD[i.lad].name}</span>`).join(''):'';
+  else{const chips=DAYS[tk]?DAYS[tk].items.filter(i=>i.kind==='ladder'&&(i.mode||'h')==='h').map(i=>`<span class="en">${LAD[i.lad].name}</span>`).join(''):'';
     today=`<section class="today ${dType(tk)}"><span class="tag">النهارده</span><h2>${dTitle(tk)}</h2><p class="mut">${dItems(tk).length} تمارين · حوالي ${dMin(tk)} دقيقة</p>${chips?`<div class="chips">${chips}</div>`:''}<div class="two"><button class="pri" onclick="startSession('${tk}')">${ico('play',16)} ابدأ التمرينة</button><button class="sec" onclick="go('d-${tk}')">شوف التمارين</button></div></section>`;}
   const week=WEEK.map(([k,t])=>{const isT=k===tk;const short={sat:'س',sun:'ح',mon:'ن',tue:'ث',wed0:'ر',wed:'خ',fri:'ج'}[k];
     return `<button class="wd ${t} ${isT?'now':''}" ${t==='rest'?'disabled':''} onclick="go('d-${k}')" aria-label="${WNAME[k]}"><b>${short}</b><i></i></button>`;}).join('');
@@ -1226,13 +1262,20 @@ function vHome(){
   const standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   return `<header class="hello"><p class="mut">${WNAME[tk]} · ${weekShort()}</p><h1>${greet}</h1></header>
   ${w.cyc===4&&ST.start?`<div class="note warm">${w.txt}</div>`:''}
+  ${homeAlerts()}
   ${today}
+  ${(()=>{const w=weekSummary();return `<div class="wsum"><div><b>${w.n}<small>/5</small></b><span>تمرينات</span></div><div><b>${w.secs}</b><span>ثانية ثبات</span></div><div><b>${w.prs}</b><span>🏆 أرقام جديدة</span></div></div>`;})()}
   <div class="sec-h"><h3>أسبوعك</h3></div><div class="week">${week}</div>
   <div class="legend"><span><i style="background:var(--sage)"></i>كاليستانكس</span><span><i style="background:var(--sand)"></i>جيم</span><span><i style="background:var(--line2)"></i>راحة</span></div>
   <div class="sec-h"><h3>مهاراتك</h3><button class="link" onclick="go('skills')">الكل</button></div><div class="skills">${sk}</div>
   ${standalone||window.claude?'':`<details class="acc"><summary>📱 افتحه كتطبيق</summary><div><ol class="how"><li>افتح اللينك ده في Safari.</li><li>دوس على زرار المشاركة (Share).</li><li>اختار Add to Home Screen.</li></ol></div></details>`}
   <details class="acc"><summary>📅 نظام الشهر</summary><div><ul class="plain"><li><b>الأسابيع 1-3:</b> البرنامج زي ما هو.</li><li><b>الأسبوع 4:</b> أسبوع خفيف بنص المجموعات ونفس الأوزان.</li><li><b>يوم الخميس في الأسبوع 4:</b> اختبار لكل مهارة، وابعتلي الأرقام.</li><li><b>القوة:</b> راحة 3-5 دقايق وآخر مجموعة فيلير. <b>المهارات:</b> راحة 2-3 دقايق ومن غير فيلير.</li></ul></div></details>`;
 }
+function homeAlerts(){let h='';
+  const rd=Object.keys(LAD).filter(readyFor);if(rd.length)h+=`<div class="ready"><span>🎉 جاهز للدرجة الجاية: <span class="en">${rd.map(k=>LAD[k].name).join('، ')}</span></span><button class="pri sm" onclick="go('l-${rd[0]}')">افتح</button></div>`;
+  const pa=painAlert();if(pa)h+=`<div class="alert"><span>🩹 ${pa.areas.map(a=>PAIN[a]).join(' و')} وجعك مرتين. خفّف: <span class="en">${[...new Set(pa.areas.flatMap(a=>PAIN_SK[a]))].join('، ')}</span></span><button class="sec sm" onclick="ST.painAck=${pa.id};save();render()">تمام</button></div>`;
+  if(ST.start){const blk=Math.floor((Date.now()-ST.start)/(56*864e5));if(blk>=1&&ST.blockAck!==blk)h+=`<div class="alert info"><span>📅 عدّى 8 أسابيع: وقت الاختبار وتبديل المهارات.</span><button class="sec sm" onclick="ST.blockAck=${blk};save();render()">تمام</button></div>`;}
+  return h;}
 function skillCard(k,size){const L=LAD[k];const d=Math.min(ST.lad[k],L.steps.length);return `<button class="sk" onclick="go('l-${k}')">${ring(d/L.steps.length,'var(--lav)',size,`${d}/${L.steps.length}`)}<span class="en">${L.name}</span></button>`;}
 function vSkills(){
   return header('مهاراتك','كل مهارة دايرة بتتملي مع كل درجة تخلصها')+`<div class="skills big">${Object.keys(LAD).map(k=>{const L=LAD[k],{s,mastered}=stepOf(k);const d=Math.min(ST.lad[k],L.steps.length);
@@ -1261,7 +1304,8 @@ function entryMeta(k,it){
   if(GYM[k]){const al=it.alts[gAlt(k,it)];return {en:al.en,ar:al.ar,fig:al.fig,sets:`${it.n} × فيلير`,rest:gRest(it)};}
   const I=itemInfo(it);
   if(I.warm)return {en:I.en,ar:I.ar,fig:I.fig,sets:it.sets,rest:''};
-  if(I.ladder)return {en:I.en,ar:I.ar,fig:I.fig,skill:1,lvl:I.mastered?'✅ وصلت':esc(I.label),sets:`${I.n} × ${I.tg} ${I.u}`+(I.side2?` + ${I.side2} للضعيف`:''),rest:I.rest};
+  if(I.ladder){const md=MODE[I.mode];if(I.mode==='att')return {en:I.en,ar:I.ar,fig:I.fig,skill:1,lvl:md,sets:`${I.min} دقايق${I.wall?' · على الحيطة':''}`,rest:''};
+    return {en:I.en,ar:I.ar,fig:I.fig,skill:1,lvl:md+(I.mastered?' · ✅':' · <span class="en">'+esc(I.label)+'</span>'),sets:`${I.n} × ${I.tg} ${I.u}`+(I.side2?` + ${I.side2} للضعيف`:''),rest:I.rest};}
   return {en:I.en,ar:I.ar,fig:I.fig,sets:`${I.n} × ${I.tg} ${I.u}`+(it.fail?' · آخر مجموعة فيلير':''),rest:I.rest};
 }
 
@@ -1290,7 +1334,7 @@ function exPanel(k,it,sess){
   const src=I.ladder?I.step:it;
   let inp='';
   if(sess){
-    if(I.warm)inp=`<label class="donebox"><input type="checkbox" data-done="${it.id}" ${sd.done?'checked':''}> خلصت</label>`;
+    if(I.warm||I.mode==='att')inp=`<label class="donebox"><input type="checkbox" data-done="${it.id}" ${sd.done?'checked':''}> خلصت</label>`;
     else{const vals=sd.v||[];const ll=lastLog(I.key);
       inp=`${I.w?`<label class="wfield"><small>الوزن (كجم)</small><input inputmode="decimal" data-w="${it.id}" value="${esc(sd.w||'')}" placeholder="${ll&&ll.e.w?esc(ll.e.w):'—'}"></label>`:''}
       <div class="sets">${Array.from({length:I.n},(_,j)=>`<label class="st"><small>${j+1}</small><input inputmode="decimal" data-s="${it.id}" data-j="${j}" value="${esc(vals[j]??'')}" placeholder="${esc(I.tg)}" class="${vals[j]?'filled':''}" aria-label="المجموعة ${j+1}"><span>${/ث/.test(I.u)&&!/عدة/.test(I.u)?'ث':'عدة'}</span></label>`).join('')}</div>
@@ -1298,14 +1342,16 @@ function exPanel(k,it,sess){
       ${ll?`<p class="mut sm">آخر مرة (${fmtDate(ll.log.id)}): ${ll.e.w?ll.e.w+' كجم · ':''}${ll.e.v.join(' / ')}</p>`:''}`;}
   }
   const kv=I.warm?`<div class="kv two"><div><small>المدة</small><b>${it.sets}</b></div><div><small>الراحة</small><b>—</b></div></div>`:
+    I.mode==='att'?`<div class="kv two"><div><small>${MODE.att}</small><b>${I.min} دقايق</b></div><div><small>الدرجة</small><b class="en">${esc(I.label)}</b></div></div><p class="note">اطلع وانزل براحتك لحد ما الوقت يخلص، ووقّف قبل ما تتعب.${I.wall?' <b>ووشك للحيطة بس، من غير Toe Pulls.</b>':''}</p>`:
+    I.ladder?`<div class="kv"><div><small>${MODE[I.mode]}</small><b>${I.n}${I.side2?' + '+I.side2:''} × ${esc(I.tg)}</b></div><div><small>${I.best?'أعلى رقم':'الهدف'}</small><b>${I.best?I.best:esc(I.step.tg)} ${I.hold?'ث':''}</b></div><div><small>الراحة</small><b>${I.rest}</b></div></div>${I.tired?'<p class="note">🔋 تعبان: التقيل بقى متوسط.</p>':''}${I.mode==='l'?'<p class="mut sm">💡 خلّص وإنت حاسس إنك كنت تقدر تعمل أكتر.</p>':''}`:
     `<div class="kv"><div><small>المجموعات</small><b>${I.n}${I.side2?' + '+I.side2:''}</b></div><div><small>الهدف</small><b>${esc(I.tg)} ${esc(I.u)}</b></div><div><small>الراحة</small><b>${I.rest}</b></div></div>`;
   const lad=I.ladder?`<button class="ladlink" onclick="go('l-${it.lad}')"><span>${ring(Math.min(ST.lad[it.lad],LAD[it.lad].steps.length)/LAD[it.lad].steps.length,'var(--lav)',38,'')}</span><span><b>${I.mastered?'✅ وصلت للمهارة':'الدرجة '+(I.stepI+1)+' من '+LAD[it.lad].steps.length+': <span class="en">'+esc(I.label)+'</span>'}</b><small class="mut">افتح السلّم كله</small></span>${ico('next',16)}</button>`:'';
   return `${v3Html(I.fig)}
     <div class="exh"><h2 class="en">${esc(I.en)}</h2><p class="mut">${esc(I.ar)}</p></div>
-    ${lad}${kv}
+    ${lad}${I.ladder&&readyFor(it.lad)?readyHtml(it.lad):''}${kv}
     ${it.fail?'<div class="note warm">🔥 آخر مجموعة لحد الفيلير.</div>':''}
     ${inp}
-    ${I.ladder?goLine(it.lad,I.stepI):''}
+    ${I.ladder&&I.mode==='h'?goLine(it.lad,I.stepI):''}
     <details class="acc"><summary>📋 إزاي تعمله</summary><div><ol class="how">${src.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>${src.tip?`<p class="note warm">💡 ${esc(src.tip)}</p>`:''}</div></details>
     ${coachHtml(src.en)}
     ${I.warm?'':`<a class="vid" href="${yt(src.en)}" target="_blank" rel="noopener">${ico('video',16)} شوف فيديو</a>`}`;
@@ -1327,10 +1373,12 @@ function vSession(){
     <div class="sheet-f"><button class="sec danger" onclick="askCancel()">إلغاء التمرينة</button><div id="cancelbox"></div></div></div></div>`:'';
   const last=i===items.length-1;
   return `<div class="sess-top"><button class="ib" aria-label="رجوع للقايمة" onclick="go('d-${k}')">${ico('x',20)}</button><div class="segs">${segs}</div><button class="ib" aria-label="كل التمارين" onclick="sheetOpen=true;render()">${ico('list',20)}</button></div>
-  <p class="mut sm">تمرين ${i+1} من ${items.length} · ${dayName(k)}</p>
+  <p class="mut sm">تمرين ${i+1} من ${items.length} · ${dayName(k)}${S.tired?' · 🔋 تعبان':''}</p>
   <div class="panel">${exPanel(k,it,true)}</div>
   <div class="sess-nav"><button class="sec" ${i===0?'disabled':''} onclick="jumpTo(${i-1})">${ico('prev',18)} السابق</button>${last?`<button class="pri" onclick="finish()">${ico('check',18,2.5)} خلّصت التمرينة</button>`:`<button class="pri" onclick="jumpTo(${i+1})">التالي ${ico('next',18)}</button>`}</div>
-  ${sheet}`;
+  ${sheet}${finishOpen?`<div class="sheet"><div class="sheet-in"><div class="sheet-h"><b>🩹 حسيت بوجع؟</b><button class="ib" onclick="finishOpen=false;render()" aria-label="رجوع">${ico('x',18)}</button></div>
+    <div class="chips2">${Object.keys(PAIN).map(a=>`<button class="chip2 ${painSel.includes(a)?'on':''}" onclick="togglePain('${a}')">${PAIN[a]}</button>`).join('')}</div>
+    ${painSel.length?`<button class="pri" onclick="commitFinish(painSel)">سجّل وخلّص</button>`:`<button class="sec" onclick="togglePain('none')">لأ، خلّص</button>`}</div></div>`:''}`;
 }
 function jumpTo(j){if(!ST.session)return;const n=dItems(ST.session.day).length;ST.session.idx=Math.max(0,Math.min(n-1,j));sheetOpen=false;save();render();window.scrollTo(0,0);}
 
@@ -1343,7 +1391,7 @@ function vLadder(lad){
   const steps=L.steps.map((s,i)=>{const st=i<cur?'done':i===cur?'cur':'';const open=openStep.i===i;
     return `<div class="step ${st} ${open?'open':''}"><div class="dot">${i<cur?ico('check',13,3):i+1}</div><div class="sb">
       <button class="sbh" onclick="toggleStep('${lad}',${i})" aria-expanded="${open}"><span>${i===cur?'<span class="here">إنت هنا</span>':''}<b class="en">${esc(s.en)}</b><small class="mut">${esc(s.ar)} · ${s.sets} × ${esc(s.tg)} ${esc(s.u)}</small></span>${ico('chev',16)}</button>
-      ${open?`<div class="sbody">${v3Html(s.fig)}${goLine(lad,i)}
+      ${open?`<div class="sbody">${i===cur&&readyFor(lad)?readyHtml(lad):''}${v3Html(s.fig)}${goLine(lad,i)}
         <details class="acc"><summary>📋 إزاي تعمله</summary><div><ol class="how">${s.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>${s.tip?`<p class="note warm">💡 ${esc(s.tip)}</p>`:''}</div></details>
         ${coachHtml(s.en)}<a class="vid" href="${yt(s.en)}" target="_blank" rel="noopener">${ico('video',16)} شوف فيديو</a>
         ${i===cur?`<div class="two"><button class="pri" onclick="advance('${lad}')">${ico('check',16,2.5)} وصلت للهدف</button>${cur>0?`<button class="sec" onclick="backStep('${lad}')">رجّعني درجة</button>`:''}</div>`:''}
@@ -1404,19 +1452,43 @@ function doImport(inp){
 /* =========================================================
    ACTIONS
    ========================================================= */
-function startSession(k){if(ST.session&&ST.session.day!==k){go('session');return;}if(!ST.session)ST.session={day:k,gym:!!GYM[k],started:Date.now(),idx:0,d:{}};save();go('session');}
 function askCancel(){const b=document.getElementById('cancelbox');if(b)b.innerHTML=`<div class="confirm">متأكد؟ الأرقام اللي كتبتها هتتمسح.<div class="two"><button class="sec danger" onclick="cancelSession()">أيوة، الغيها</button><button class="sec" onclick="document.getElementById('cancelbox').innerHTML=''">لأ</button></div></div>`;}
 function cancelSession(){const k=ST.session&&ST.session.day;ST.session=null;sheetOpen=false;save();go(k?'d-'+k:'');render();}
-function finish(){
+let finishOpen=false,painSel=[],readyAsk=null;
+const PAIN={wrist:'الرسغ',elbow:'الكوع',shoulder:'الكتف'};
+const PAIN_SK={wrist:['Planche','Handstand','HSPU'],elbow:['Back Lever','Planche','Front Lever'],shoulder:['Handstand','HSPU','Dips']};
+function finish(){if(!ST.session)return;if(ST.session.gym){commitFinish([]);return;}finishOpen=true;painSel=[];render();}
+function togglePain(a){if(a==='none'){commitFinish([]);return;}painSel=painSel.includes(a)?painSel.filter(x=>x!==a):painSel.concat(a);render();}
+function commitFinish(pains){
   const S=ST.session;if(!S)return;const e={};const k=S.day;
   if(S.gym){gOrder(k).forEach(it=>{const sd=S.d[it.id];if(!sd||sd.skip)return;const v=[],ws=[];
       for(let j=0;j<it.n;j++){const r=(sd.v||[])[j],w=(sd.ws||[])[j];if((r!==''&&r!=null)||(w!==''&&w!=null)){v.push(r||'0');ws.push(w||'');}}
       if(!v.length)return;const al=it.alts[gAlt(k,it)];e[gKey(k,it)]={n:al.en,v,ws,w:''};});}
-  else DAYS[k].items.forEach(it=>{const I=itemInfo(it);if(I.warm)return;const sd=S.d[it.id];if(!sd||sd.skip)return;const v=(sd.v||[]).filter(x=>x!==''&&x!=null);if(!v.length&&!sd.w&&!(sd.v2||[]).some(x=>x))return;
-    const key=I.key;if(e[key]){e[key].v=e[key].v.concat(v);}else e[key]={n:I.label,v,w:sd.w||''};
-    const v2=(sd.v2||[]).filter(x=>x!==''&&x!=null);if(I.side2&&v2.length){const k2=key+'b';if(e[k2])e[k2].v=e[k2].v.concat(v2);else e[k2]={n:I.label+' (الجنب الضعيف)',v:v2,w:''};}});
-  ST.logs.push({id:Date.now(),day:k,e});if(!ST.start)ST.start=S.started;ST.session=null;sheetOpen=false;save();go('d-'+k);render();toast('اتسجلت التمرينة ✓');
+  else DAYS[k].items.forEach(it=>{const I=itemInfo(it);if(I.warm||I.mode==='att')return;const sd=S.d[it.id];if(!sd||sd.skip)return;const v=(sd.v||[]).filter(x=>x!==''&&x!=null);if(!v.length&&!sd.w&&!(sd.v2||[]).some(x=>x))return;
+    const key=I.key,hs=isHold(I.u)?1:0;if(e[key]){e[key].v=e[key].v.concat(v);}else e[key]={n:I.label,v,w:sd.w||'',m:I.ladder?(I.tired?'t':I.mode):'',s:hs};
+    const v2=(sd.v2||[]).filter(x=>x!==''&&x!=null);if(I.side2&&v2.length){const k2=key+'b';if(e[k2])e[k2].v=e[k2].v.concat(v2);else e[k2]={n:I.label+' (الجنب الضعيف)',v:v2,w:'',s:hs};}});
+  /* new personal bests */
+  const prs=[];for(const key in e){const E=e[key];const prev=E.ws&&E.ws.some(x=>x)?bestW(key):bestOf(key);if(!prev)continue;
+    const now=E.ws&&E.ws.some(x=>x)?Math.max(...E.ws.map(Number).filter(x=>!isNaN(x))):Math.max(...E.v.map(Number).filter(x=>!isNaN(x)));if(now>prev)prs.push(E.n);}
+  ST.logs.push({id:Date.now(),day:k,e,prs,pain:pains||[]});if(!ST.start)ST.start=S.started;ST.session=null;sheetOpen=false;finishOpen=false;save();go('d-'+k);render();
+  toast(prs.length?'🏆 رقم جديد: '+prs[0]+(prs.length>1?' +'+(prs.length-1):''):'اتسجلت التمرينة ✓');
 }
+function bestW(key){let b=0;ST.logs.forEach(l=>{const e=l.e[key];if(e&&e.ws)e.ws.forEach(x=>{const n=parseFloat(x);if(!isNaN(n)&&n>b)b=n;});});return b;}
+/* ready to move up: two heavy sessions in a row hitting the target in every set */
+function readyFor(lad){const L=LAD[lad];const cur=ST.lad[lad];if(cur>=L.steps.length)return false;const st=L.steps[cur];if(/محاولات/.test(st.u))return false;
+  const key=lad+':'+cur,tg=parseFloat(st.tg)||0;if(!tg)return false;const hv=[];
+  for(let i=ST.logs.length-1;i>=0&&hv.length<2;i--){const E=ST.logs[i].e[key];if(E&&E.m==='h')hv.push(E);}
+  return hv.length===2&&hv.every(E=>E.v.length>=st.sets&&E.v.every(x=>parseFloat(x)>=tg));}
+function readyHtml(lad){return `<div class="ready"><span>🎉 جاهز للدرجة الجاية</span><button class="pri sm" onclick="advance('${lad}')">انقلني</button></div>`;}
+/* pain twice in a row on calisthenics days */
+function painAlert(){const cal=ST.logs.filter(l=>DAYS[l.day]);if(cal.length<2)return null;const a=cal[cal.length-1],b=cal[cal.length-2];if(ST.painAck===a.id)return null;
+  const both=(a.pain||[]).filter(x=>(b.pain||[]).includes(x));return both.length?{id:a.id,areas:both}:null;}
+function weekSummary(){const now=new Date();const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());const back=(d.getDay()+1)%7;d.setDate(d.getDate()-back);const start=d.getTime();
+  const wl=ST.logs.filter(l=>l.id>=start);let secs=0,prs=0;wl.forEach(l=>{prs+=(l.prs||[]).length;for(const k in l.e){const E=l.e[k];if(E.s)E.v.forEach(x=>{const n=parseFloat(x);if(!isNaN(n))secs+=n;});}});
+  return {n:wl.length,secs:Math.round(secs),prs};}
+function startSession(k){if(ST.session&&ST.session.day!==k){go('session');return;}if(ST.session){go('session');return;}
+  if(DAYS[k]){readyAsk=k;render();return;}ST.session={day:k,gym:!!GYM[k],started:Date.now(),idx:0,d:{}};save();go('session');}
+function beginWith(k,feel){readyAsk=null;ST.session={day:k,gym:false,started:Date.now(),idx:0,d:{},tired:feel==='t'};save();go('session');render();}
 function advance(lad){ST.lad[lad]=Math.min(ST.lad[lad]+1,LAD[lad].steps.length);openStep={lad,i:Math.min(ST.lad[lad],LAD[lad].steps.length-1)};save();render();}
 function backStep(lad){ST.lad[lad]=Math.max(ST.lad[lad]-1,0);openStep={lad,i:ST.lad[lad]};save();render();}
 function setStep(lad,i){ST.lad[lad]=i;openStep={lad,i};save();render();}
@@ -1447,6 +1519,8 @@ function render(){
   else if(h==='skills'){html=vSkills();tab='skills';}
   else if(h==='progress'){html=vProgress();tab='progress';}
   else{html=vHome();tab='';}
+  if(readyAsk)html+=`<div class="sheet" onclick="if(event.target===this){readyAsk=null;render();}"><div class="sheet-in"><div class="sheet-h"><b>🔋 إنت عامل إيه؟</b><button class="ib" onclick="readyAsk=null;render()" aria-label="اقفل">${ico('x',18)}</button></div>
+    <div class="feel"><button onclick="beginWith('${readyAsk}','f')">💪<span>فايق</span></button><button onclick="beginWith('${readyAsk}','n')">🙂<span>عادي</span></button><button onclick="beginWith('${readyAsk}','t')">🥱<span>تعبان</span></button></div></div></div>`;
   app.innerHTML=html;
   const tb=$('#tabbar');tb.innerHTML=tab===null?'':tabbar(tab);tb.hidden=tab===null;document.body.classList.toggle('in-session',tab===null);
   mountFigs(app);mountV3(app);

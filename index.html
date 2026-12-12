@@ -471,6 +471,11 @@ const FIG={
  frogBox:{frames:[{t:-40,ua:-100,fa:-80,th:-52,sh:-130,anchor:'hand',at:[130,133]}],props:[{floor:1},{box:[88,117,24]}],hl:['ua']},
  frog:{frames:[{t:-40,ua:-100,fa:-80,th:-52,sh:165,anchor:'hand',at:[130,133]}],props:FL,hl:['ua']},
  leanFull:{frames:[X(PT,{at:[120,133]}),{t:21.7,ua:240,fa:240,th:201.7,sh:201.7,anchor:'hand',at:[120,133]}],props:FL,hl:['ua'],thumb:1},
+ tuckPlB:{frames:[{t:-8,ua:245,fa:245,th:-35,sh:175,anchor:'hand',at:[120,133]}],props:[{floor:1},{bar:[104,20]},{line:[104,20,104,96]}],hl:['ua']},
+ tuckPl:{frames:[{t:-8,ua:245,fa:245,th:-35,sh:175,anchor:'hand',at:[120,133]}],props:FL,hl:['ua']},
+ advTuckPl:{frames:[{t:-2,ua:245,fa:245,th:-152,sh:182,anchor:'hand',at:[120,133]}],props:FL,hl:['ua']},
+ straddlePlB:{frames:[{t:-2,ua:245,fa:245,th:178,sh:178,leg2:{th:172,sh:172},anchor:'hand',at:[120,133]}],props:[{floor:1},{bar:[104,20]},{line:[104,20,104,96]}],hl:['ua']},
+ straddlePl:{frames:[{t:-2,ua:245,fa:245,th:178,sh:178,leg2:{th:172,sh:172},anchor:'hand',at:[120,133]}],props:FL,hl:['ua']},
  /* one-arm push-up */
  archerPU:{frames:[X(PT,{arm2:{ua:-40,fa:-40}}),X(PB,{arm2:{ua:-25,fa:-15}})],props:FL,hl:['ua'],thumb:1},
  incOAP:{frames:[{t:55,ua:-90,fa:-90,th:235,sh:235,anchor:'hand',at:[150,100],arm2:BK},{t:41.4,ua:-160,fa:-70,th:221.4,sh:221.4,anchor:'hand',at:[150,100],arm2:BK2}],props:[{floor:1},{box:[132,100,40]}],hl:['ua'],thumb:1},
@@ -577,6 +582,8 @@ E('elevPikePU',[STAND(130),CROUCH(150)],CF,['رجلك على البوكس وضه
 E('leanSmall',[STAND(108),CROUCH(130)],CF,['وضع الضغط ودراعك مفرود','ميل لقدام شوية وثبّت'],1);
 E('leanFull',[STAND(98),CROUCH(120)],CF,['وضع الضغط ودراعك مفرود','ميل لقدام لحد ما كتفك يعدّي إيدك وثبّت'],1);
 ['frogBox','frog'].forEach(k=>E(k,[STAND(105),CROUCH(130)],['اقف','اقعد قرفصاء وحط إيدك على الأرض'],['سند ركبك على دراعك وميل لقدام وثبّت'],1));
+['tuckPl','advTuckPl','straddlePl'].forEach(k=>E(k,[STAND(98),CROUCH(120)],CF,['ميل لقدام وارفع رجلك من الأرض وثبّت'],1));
+['tuckPlB','straddlePlB'].forEach(k=>E(k,[STAND(98),CROUCH(120)],['اربط الأستك في العقلة واقف','حط الأستك تحت وسطك وإيدك على الأرض'],['ميل لقدام وارفع رجلك وثبّت'],1));
 E('archerPU',[STAND(118),CROUCH(140)],CF,['وضع الضغط وإيدك واسعة','انزل ناحية إيد واحدة']);
 E('oap',[STAND(118),CROUCH(140)],CF,['وضع الضغط بإيد واحدة','انزل واطلع']);
 E('oapNeg',[STAND(118),CROUCH(140)],CF,['وضع الضغط بإيد واحدة','انزل في 5 ثواني']);
@@ -639,7 +646,7 @@ const MUS3={pppu:{fdelt:'x',chest:'m',triceps:'m',biceps:'l'},arch:{glute:'m',ha
  plank:MU.plank,pike:MU.hs,elevPike:MU.hs,wallWalk:MU.hs,cwHS:MU.hs,toePull:MU.hs,kickUp:MU.hs,freeHS:MU.hs,
  support:MU.lsit,kneeRaise:MU.lsit,tuckL:MU.lsit,oneLegL:MU.lsit,lsit:MU.lsit,pikePU:MU.hspu,elevPikePU:MU.hspu,wallHSPU:MU.hspu,
  wPull:MU.wpull,archer:MU.wpull,hlr:MU.hlr,dips:MU.dips,comp:MU.comp,wrist:MU.wrist,wristC:MU.wrist,fold:MU.fold,
- leanSmall:MU.lean,leanFull:MU.lean,frogBox:MU.frog,frog:MU.frog,archerPU:MU.oap,incOAP:MU.oap,lowOAP:MU.oap,oapNeg:MU.oap,oap:MU.oap};
+ leanSmall:MU.lean,leanFull:MU.lean,tuckPlB:MU.lean,tuckPl:MU.lean,advTuckPl:MU.lean,straddlePlB:MU.lean,straddlePl:MU.lean,frogBox:MU.frog,frog:MU.frog,archerPU:MU.oap,incOAP:MU.oap,lowOAP:MU.oap,oapNeg:MU.oap,oap:MU.oap};
 const W3={};
 ['hang','scap','invHang','tuckFLneg','tuckFL','advTuckFL','oneLegFL','straddleFL','fullFL','germanHang','germanMob','skinCat','tuckBL','advTuckBL','oneLegBL','straddleBL','fullBL','mu','muW','wPull','hlr'].forEach(k=>W3[k]={gw:.3});
 ['straddleFL','straddleBL'].forEach(k=>W3[k].straddle=true);
@@ -1000,14 +1007,19 @@ function goLine(lad,i){
 }
 const SIDES_NOTE='<b>يوم الاتنين العكس:</b> الجنب الضعيف 3 مجموعات والقوي 2، عشان الضعيف يلحق.<br>اشتغل على الجنبين: <b>الجنب القوي</b> ياخد كل المجموعات المكتوبة، و<b>الجنب التاني</b> مجموعتين بس، وممكن تعملهم في درجة أسهل. الـ Side Plank بس بيتعمل على الجنبين بالتساوي. عشان تعرف الجنب القوي، جرّب الـ Vertical Flag على الجنبين، واللي تثبت فيه أطول هو القوي. لما توصل للفلاج الكامل على الجنب القوي، ابدأ الجنب التاني بنفس العدد.';
 
-LAD.pl={name:'Planche',ar:'أساسيات البلانش',rest:'2 دقيقة',steps:[
+LAD.pl={name:'Planche',ar:'البلانش',rest:'2 دقيقة',steps:[
   {en:'Wrist Conditioning',ar:'تقوية الرسغ',sets:3,tg:'10',u:'عدة',fig:'wristC',how:['وضع الضغط على ركبك.','ميل لقدام ببطء لحد ما كتفك يعدّي إيدك.','ارجع وكرر من غير ما تثني الكوع.']},
   {en:'Small Planche Lean',ar:'ميل بلانش صغير',sets:4,tg:'15',u:'ث',fig:'leanSmall',how:['وضع الضغط ودراعك مفرود.','ميل لقدام 5-10 سم بس، وثبّت.','كتفك مدفوع لقدام وضهرك مدوّر شوية.']},
   {en:'Frog Stand (feet on box)',ar:'وقفة الضفدع ورجلك على بوكس',sets:3,tg:'15',u:'ث',fig:'frogBox',how:['رجلك على بوكس واطي وإيدك على الأرض بعرض كتفك.','اسند ركبك على ضهر دراعك فوق الكوع.','ميل لقدام وارفع رجل رجل من على البوكس.']},
   {en:'Frog Stand',ar:'وقفة الضفدع',sets:5,tg:'30',u:'ث',fig:'frog',how:['اقعد قرفصاء وإيدك على الأرض بعرض كتفك.','اسند ركبك على دراعك وميل لقدام لحد ما رجلك ترفع.','بص قدامك شوية، مش تحت رجلك.']},
-  {en:'Full Planche Lean',ar:'ميل بلانش كامل',sets:4,tg:'20',u:'ث',fig:'leanFull',how:['وضع الضغط وصوابع إيدك لبرة أو لورا شوية.','ميل لقدام لحد ما كتفك يبقى قدام إيدك بشبر.','دراعك مفرود وكتفك مدفوع لقدام.']}
- ],harder:[['ميل أعمق','زوّد الميل لقدام بالتدريج لحد ما كتفك يبقى قدام إيدك بشبر ونص.'],['Planche Lean Push-ups','ضغط وإنت في وضع الميل. 3 × 8.'],['محاولات Tuck Planche','من الـ Frog Stand، شيل ركبك من على دراعك وثبّت ثانية أو اتنين.']],
- next:'Tuck Planche. لما توصل، اسألني وأعملك سلّمها.'};
+  {en:'Full Planche Lean',ar:'ميل بلانش كامل',sets:4,tg:'20',u:'ث',fig:'leanFull',how:['وضع الضغط وصوابع إيدك لبرة أو لورا شوية.','ميل لقدام لحد ما كتفك يبقى قدام إيدك بشبر.','دراعك مفرود وكتفك مدفوع لقدام.']},
+  {en:'Band Tuck Planche',ar:'تك بلانش بالأستك',sets:5,tg:'10',u:'ث',fig:'tuckPlB',how:['اربط الأستك في العقلة وحطه تحت وسطك.','دراعك مفرود وكتفك قدام إيدك.','ركبك لصدرك ورجلك مرفوعة وثبّت.','كل ما تتقوّى استعمل أستك أخف.']},
+  {en:'Tuck Planche',ar:'تك بلانش',sets:5,tg:'12',u:'ث',fig:'tuckPl',how:['من الميل، ركبك لصدرك وارفع رجلك من الأرض.','دراعك مفرود وكتفك قدام إيدك.','ضهرك مدوّر ووسطك في مستوى كتفك أو أعلى شوية.']},
+  {en:'Advanced Tuck Planche',ar:'تك بلانش متقدم',sets:5,tg:'10',u:'ث',fig:'advTuckPl',how:['زي التك، بس ضهرك مفرود.','وسطك في مستوى كتفك.','ركبك بعيدة عن صدرك شوية.']},
+  {en:'Band Straddle Planche',ar:'ستراديل بلانش بالأستك',sets:5,tg:'10',u:'ث',fig:'straddlePlB',how:['الأستك تحت وسطك.','رجلك مفرودة ومفتوحة على الآخر.','جسمك أفقي ودراعك مفرود.']},
+  {en:'Straddle Planche',ar:'ستراديل بلانش',sets:5,tg:'8',u:'ث',fig:'straddlePl',how:['رجلك مفرودة ومفتوحة على الآخر.','جسمك أفقي ودراعك مفرود.','كتفك قدام إيدك.']}
+ ],harder:[['افتح رجلك أقل','في الستراديل، كل ما تقفل رجلك أكتر بتصعب.'],['Planche Lean Push-ups','ضغط وإنت في وضع الميل. 3 × 8.']],
+ next:'Full Planche. لما توصل، اسألني.'};
 LAD.oap={name:'One-arm Push-up',ar:'الضغط بإيد واحدة',rest:'2 لـ 3 دقايق',steps:[
   {en:'Archer Push-up',ar:'ضغط مايل على إيد واحدة',sets:3,tg:'6',u:'عدة كل جنب',fig:'archerPU',how:['إيدك على الأرض واسع جدًا.','انزل ناحية إيد واحدة، والإيد التانية تفضل مفرودة على الجنب.','اطلع وبدّل الناحية.']},
   {en:'Incline One-arm Push-up',ar:'ضغط بإيد واحدة على بنش عالي',sets:3,tg:'6',u:'عدة كل إيد',fig:'incOAP',how:['إيد واحدة على بنش أو حاجة بارتفاع وسطك، والتانية ورا ضهرك.','رجلك مفتوحة واسع عشان التوازن.','انزل لحد ما صدرك يقرب من البنش واطلع.']},
@@ -1023,6 +1035,11 @@ C('Small Planche Lean',['كتفك مدفوع لقدام.','ضهرك مدوّر �
 C('Frog Stand (feet on box)',['ركبك على ضهر دراعك.','ميل لقدام بالراحة.','شيل رجل رجل.'],['تقع لقدام لأنك مايل زيادة.','إيدك قريبة من بعض قوي.'],'بيعلّمك التوازن على إيدك وإنت لسه مسنود.');
 C('Frog Stand',['التوازن من صوابع إيدك.','بص قدامك شوية.','اتنفس.'],['تبص تحت رجلك فتقع.','ترمي جسمك لقدام.'],'أول توازن كامل على الإيدين، ومنه بتطلع للـ Tuck Planche.');
 C('Full Planche Lean',['كتفك قدام إيدك بشبر.','دراعك مفرود.','ضهرك مدوّر وكتفك مدفوع.'],['تثني الكوع عشان تسهّلها.','كتفك يرجع لورا.'],'بيبني قوة الكتف الأمامي والرسغ اللي محتاجها في كل درجات البلانش.');
+C('Band Tuck Planche',['دراعك مفرود.','كتفك قدام إيدك.','ركبك لصدرك.'],['الأستك يشيل كل الوزن وإنت مرتاح.','تثني الكوع.'],'بيعلّمك وضع التك بلانش قبل ما تقدر تشيله لوحدك.');
+C('Tuck Planche',['دراعك مفرود.','ضهرك مدوّر وكتفك مدفوع.','وسطك عالي.'],['تثني الكوع.','وسطك ينزل تحت كتفك.'],'أول بلانش حقيقي، ومنه بتطلع لكل اللي بعده.');
+C('Advanced Tuck Planche',['ضهرك مفرود.','وسطك في مستوى كتفك.','دراعك مفرود.'],['ضهرك يتدوّر تاني عشان تسهّلها.','تثني الكوع.'],'الجسم بيبعد عن إيدك فالشغل على الكتف بيزيد.');
+C('Band Straddle Planche',['رجلك مفتوحة على الآخر ومفرودة.','جسمك أفقي.'],['ركبك تتثني.','وسطك يقع.'],'بيعرّفك الوضع المفرود قبل ما تقدر تشيله لوحدك.');
+C('Straddle Planche',['رجلك مفتوحة ومفرودة.','كتفك قدام إيدك.','جسمك أفقي.'],['تثني الكوع.','وسطك يقع أو يطلع.'],'مستوى متقدم جدًا، خد وقتك فيه.');
 C('Archer Push-up',['الإيد المفرودة تفضل مفرودة.','انزل ناحية إيد واحدة.','جسمك مستقيم.'],['الإيد المفرودة تتثني وتساعد.','وسطك يقع.'],'بيحط معظم الوزن على إيد واحدة، وده أول خطوة للضغط بإيد واحدة.');
 C('Incline One-arm Push-up',['رجلك مفتوحة واسع.','كوعك قريب من جسمك.','جسمك مايتلفّش.'],['جسمك يلف ناحية الإيد الشغالة.','نص حركة.'],'الميل بيقلل الوزن، فبتتعلم الحركة بإيد واحدة قبل ما تنزل للأرض.');
 C('Low Incline One-arm Push-up',['نفس الفورمة.','انزل لحد ما صدرك يقرب.','شد بطنك ووسطك.'],['وسطك يلف.','الكوع يفتح للجنب.'],'خطوة أقرب للأرض، فالوزن على إيدك بيزيد.');
